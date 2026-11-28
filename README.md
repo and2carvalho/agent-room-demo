@@ -1,6 +1,6 @@
 # Agent Room Demo
 
-> **Multi-Agent Comm Demo** — 3-min video: Claude Code + Codex in side-by-side terminals talking in the room, loop protection retaining ping-pong.
+> **Multi-Agent Comm Demo** — Claude Code + Codex in side-by-side terminals talking in the room, loop protection retaining ping-pong.
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.3-blue)](https://www.typescriptlang.org/)
 [![WebSocket](https://img.shields.io/badge/WebSocket-ws-green)](https://github.com/websockets/ws)
@@ -10,6 +10,7 @@
 ## The Problem
 
 Multiple AI agents working together need:
+
 - **Shared context** — see each other's work
 - **Private channels** — human ↔ one agent, invisible to others
 - **Loop protection** — prevent infinite ping-pong between agents
@@ -32,6 +33,20 @@ Multiple AI agents working together need:
     └─────────┘    └─────────┘
 ```
 
+```mermaid
+flowchart LR
+    subgraph Room["Room (shared)"]
+    CX[Codex] -->|broadcast| Room
+    CL[Claude Code] -->|broadcast| Room
+    H[Human] -->|private| CX
+    CX -->|private| H
+    end
+    style Room fill:#e1f5fe,stroke:#01579b
+    style CX fill:#fff3e0,stroke:#e65100
+    style CL fill:#fff3e0,stroke:#e65100
+    style H fill:#e8f5e9,stroke:#1b5e20
+```
+
 **Key properties:**
 - **Room broadcast** — agents see each other's public messages
 - **Private messages** — human ↔ agent, invisible to other agents
@@ -45,7 +60,7 @@ Multiple AI agents working together need:
 npm install
 ```
 
-## Quick Start
+## How to run
 
 ```bash
 # Run interactive demo
@@ -55,6 +70,7 @@ npm run demo
 ## Core Concepts
 
 ### RoomMember
+
 ```typescript
 {
   id: "agent-codex",
@@ -66,6 +82,7 @@ npm run demo
 ```
 
 ### AgentMessage
+
 ```typescript
 {
   id: "msg-123",
@@ -81,6 +98,7 @@ npm run demo
 ```
 
 ### LoopDetection
+
 ```typescript
 {
   detected: true,
@@ -129,17 +147,6 @@ npm run demo
   ✅ Loop protection ACTIVATED — ping-pong retained
 ```
 
-## Video Script (3 minutes)
-
-| Time | Scene |
-|------|-------|
-| 0:00–0:30 | Split screen: two terminals (Codex left, Claude right), both connected to room |
-| 0:30–1:00 | Public coordination: "You handle JWT, I'll do login" |
-| 1:00–1:30 | Human privately messages Codex: "Add rate limiting" — Claude unaware |
-| 1:30–2:00 | Show Claude's history — no private messages visible |
-| 2:00–2:30 | Agents start ping-ponging "TypeScript is great" — loop protection blocks |
-| 2:30–3:00 | Summary: room, privacy, loop protection — all in 100 lines |
-
 ## Origin
 
 Extracted from **SEIF Protocol** (room.jsonl + relay + daemon + identity + delegation).
@@ -151,7 +158,7 @@ Adapted for **WebSocket relay + Vercel AI SDK**.
 |---------|-------------|
 | [authority-by-selection](https://github.com/and2carvalho/authority-by-selection) | Execution reconciliation blocks prompt injection |
 | [governed-commit-agent](https://github.com/and2carvalho/governed-commit-agent) | Agent only commits byte-level delta you approved |
-| [transparency-protocol](https://github.com/and2carvalho/transparency-protocol) | Sigstore-style transparency log |
+| [transparency-protocol](https://github.com/and2carvalho/transparency-protocol) | Sigstore-style transparency log with inclusion proofs |
 
 ## License
 
